@@ -1,225 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1120" viewBox="0 0 1900 1120" font-family="Helvetica, Arial, sans-serif">
-<defs><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker><marker id="a-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d9e"/></marker><marker id="a-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1b2a4a"/></marker><marker id="a-store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker></defs>
-<rect width="1900" height="1120" fill="#ffffff"/>
-<text x="20" y="38" font-size="24" font-weight="700" fill="#1b2a4a">Offscript · system architecture</text>
-<text x="20" y="58" font-size="13" fill="#4a5563">Company knowledge → human-approved content production plan. Every box is implemented code; paths refer to src/.</text>
-<rect x="20" y="70" width="330" height="1000" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/>
-<text x="32" y="92" font-size="13" font-weight="700" fill="#1b2a4a">Clients</text>
-<rect x="370" y="70" width="300" height="1000" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/>
-<text x="382" y="92" font-size="13" font-weight="700" fill="#1b2a4a">API boundary · src/app/api</text>
-<rect x="690" y="70" width="860" height="1000" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/>
-<text x="702" y="92" font-size="13" font-weight="700" fill="#1b2a4a">Shared core · src/core (used by web and CLI)</text>
-<rect x="1570" y="70" width="310" height="1000" fill="#eef1f5" stroke="#9aa5b4" stroke-width="1"/>
-<text x="1582" y="92" font-size="13" font-weight="700" fill="#1b2a4a">Local infrastructure (no paid services)</text>
-<rect x="710" y="110" width="820" height="300" fill="#f8f9fb" stroke="#9aa5b4" stroke-dasharray="4 3"/>
-<text x="720" y="403" font-size="11.5" font-weight="700" fill="#4a5563">Agent orchestration · src/core/ai</text>
-<rect x="710" y="430" width="820" height="300" fill="#f8f9fb" stroke="#9aa5b4" stroke-dasharray="4 3"/>
-<text x="720" y="723" font-size="11.5" font-weight="700" fill="#4a5563">Deterministic processing · src/core/algo, validate.ts</text>
-<rect x="710" y="750" width="820" height="300" fill="#f8f9fb" stroke="#9aa5b4" stroke-dasharray="4 3"/>
-<text x="720" y="1043" font-size="11.5" font-weight="700" fill="#4a5563">Provenance, versioning &amp; approval · src/core/repo.ts</text>
-<rect x="45" y="110" width="280" height="70" rx="10" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
-<text x="57" y="132" font-size="13.5" font-weight="700" fill="#1b2a4a">Founder (human)</text>
-<text x="57" y="152" font-size="12" fill="#1f2733" xml:space="preserve">Answers, reviews, approves, finalises</text>
-<rect x="45" y="245" width="280" height="330" rx="3" fill="#ffffff" stroke="#7d8794" stroke-width="1.3"/>
-<text x="57" y="267" font-size="13.5" font-weight="700" fill="#1f2733">Web app · Next.js 16 / React 19</text>
-<text x="57" y="287" font-size="12" fill="#1f2733" xml:space="preserve">Home: projects, example project</text>
-<text x="57" y="304" font-size="12" fill="#1f2733" xml:space="preserve">Your answers (onboarding form)</text>
-<text x="57" y="321" font-size="12" fill="#1f2733" xml:space="preserve">My business · My audience</text>
-<text x="57" y="338" font-size="12" fill="#1f2733" xml:space="preserve">  claims labelled by evidence basis</text>
-<text x="57" y="355" font-size="12" fill="#1f2733" xml:space="preserve">Story Studio · knowledge graph view</text>
-<text x="57" y="372" font-size="12" fill="#1f2733" xml:space="preserve">Content ideas + The Creative Edit</text>
-<text x="57" y="389" font-size="12" fill="#1f2733" xml:space="preserve">  keep / pass review, undo</text>
-<text x="57" y="406" font-size="12" fill="#1f2733" xml:space="preserve">Production: filming sessions,</text>
-<text x="57" y="423" font-size="12" fill="#1f2733" xml:space="preserve">  schedule, scripts, finalise</text>
-<text x="57" y="440" font-size="12" fill="#1f2733" xml:space="preserve">Settings: models, runs, tokens</text>
-<rect x="45" y="590" width="280" height="120" rx="3" fill="#ffffff" stroke="#7d8794" stroke-width="1.3"/>
-<text x="57" y="612" font-size="13.5" font-weight="700" fill="#1f2733">CLI · src/cli/offscript.ts</text>
-<text x="57" y="632" font-size="12" fill="#1f2733" xml:space="preserve">doctor · demo · plan · impact</text>
-<text x="57" y="649" font-size="12" fill="#1f2733" xml:space="preserve">history · validate · usage · models</text>
-<text x="57" y="666" font-size="12" fill="#1f2733" xml:space="preserve">approval only on TTY 'y' or --yes</text>
-<rect x="45" y="765" width="280" height="290" rx="10" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
-<text x="57" y="787" font-size="13.5" font-weight="700" fill="#1b2a4a">Human decision checkpoints</text>
-<text x="57" y="807" font-size="12" fill="#1f2733" xml:space="preserve">1  Confirm onboarding answers</text>
-<text x="57" y="824" font-size="12" fill="#1f2733" xml:space="preserve">2  Approve / send back each draft</text>
-<text x="57" y="841" font-size="12" fill="#1f2733" xml:space="preserve">   (exact revision only)</text>
-<text x="57" y="858" font-size="12" fill="#1f2733" xml:space="preserve">3  Edit claims, story, selection</text>
-<text x="57" y="875" font-size="12" fill="#1f2733" xml:space="preserve">4  Creative Edit: keep or pass</text>
-<text x="57" y="892" font-size="12" fill="#1f2733" xml:space="preserve">5  Approve production plan</text>
-<text x="57" y="909" font-size="12" fill="#1f2733" xml:space="preserve">6  Finalise plan (all 6 approved,</text>
-<text x="57" y="926" font-size="12" fill="#1f2733" xml:space="preserve">   budget re-verified)</text>
-<rect x="390" y="110" width="260" height="600" rx="3" fill="#ffffff" stroke="#7d8794" stroke-width="1.3"/>
-<text x="402" y="132" font-size="13.5" font-weight="700" fill="#1f2733">JSON API (handle(): typed errors)</text>
-<text x="402" y="152" font-size="12" fill="#1f2733" xml:space="preserve">/api/projects  create · open · example</text>
-<text x="402" y="169" font-size="12" fill="#1f2733" xml:space="preserve">/api/onboarding  autosave · confirm</text>
-<text x="402" y="186" font-size="12" fill="#1f2733" xml:space="preserve">/api/docs/[kind]/generate</text>
-<text x="402" y="203" font-size="12" fill="#1f2733" xml:space="preserve">/api/docs/[kind]/revisions</text>
-<text x="402" y="220" font-size="12" fill="#1f2733" xml:space="preserve">/api/docs/[kind]/approve</text>
-<text x="402" y="237" font-size="12" fill="#1f2733" xml:space="preserve">/api/docs/[kind]/reject</text>
-<text x="402" y="254" font-size="12" fill="#1f2733" xml:space="preserve">/api/concepts/selection</text>
-<text x="402" y="271" font-size="12" fill="#1f2733" xml:space="preserve">/api/plan/finalise  check · finalise</text>
-<text x="402" y="288" font-size="12" fill="#1f2733" xml:space="preserve">/api/evidence  add · retract</text>
-<text x="402" y="305" font-size="12" fill="#1f2733" xml:space="preserve">/api/impact  what depends on this</text>
-<text x="402" y="322" font-size="12" fill="#1f2733" xml:space="preserve">/api/state · /api/workspace</text>
-<text x="402" y="339" font-size="12" fill="#1f2733" xml:space="preserve"></text>
-<text x="402" y="356" font-size="12" fill="#1f2733" xml:space="preserve">Current project: httpOnly cookie</text>
-<text x="402" y="373" font-size="12" fill="#1f2733" xml:space="preserve">Errors → 409 stale · 412 precondition</text>
-<text x="402" y="390" font-size="12" fill="#1f2733" xml:space="preserve">  422 validation · 502 invalid output</text>
-<text x="402" y="407" font-size="12" fill="#1f2733" xml:space="preserve">  503 model unavailable</text>
-<rect x="390" y="830" width="260" height="160" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="402" y="852" font-size="13.5" font-weight="700" fill="#1f2733">State-machine guards</text>
-<text x="402" y="872" font-size="12" fill="#1f2733" xml:space="preserve">requireApproved(): a stage runs only</text>
-<text x="402" y="889" font-size="12" fill="#1f2733" xml:space="preserve">on approved upstream documents</text>
-<text x="402" y="906" font-size="12" fill="#1f2733" xml:space="preserve">Per-project, per-kind locks</text>
-<text x="402" y="923" font-size="12" fill="#1f2733" xml:space="preserve">Valid state kept on any failure</text>
-<rect x="730" y="150" width="300" height="240" rx="3" fill="#e7eefa" stroke="#2f5d9e" stroke-width="1.3"/>
-<text x="742" y="172" font-size="13.5" font-weight="700" fill="#1b2a4a">runTool() agent loop</text>
-<text x="742" y="192" font-size="12" fill="#1f2733" xml:space="preserve">Bounded tool call per stage</text>
-<text x="742" y="209" font-size="12" fill="#1f2733" xml:space="preserve">JSON schema from Zod (z.toJSONSchema)</text>
-<text x="742" y="226" font-size="12" fill="#1f2733" xml:space="preserve">Validate → retry with error (max 2)</text>
-<text x="742" y="243" font-size="12" fill="#1f2733" xml:space="preserve">Untrusted DATA block, cite-only rules</text>
-<text x="742" y="260" font-size="12" fill="#1f2733" xml:space="preserve">Log provider, model, tokens,</text>
-<text x="742" y="277" font-size="12" fill="#1f2733" xml:space="preserve">duration, failures (agent_runs)</text>
-<rect x="1050" y="150" width="460" height="240" rx="3" fill="#e7eefa" stroke="#2f5d9e" stroke-width="1.3"/>
-<text x="1062" y="172" font-size="13.5" font-weight="700" fill="#1b2a4a">Workflow stages (tools)</text>
-<text x="1062" y="192" font-size="12" fill="#1f2733" xml:space="preserve">draft_brand_dna      → My business</text>
-<text x="1062" y="209" font-size="12" fill="#1f2733" xml:space="preserve">analyse_audience     → My audience</text>
-<text x="1062" y="226" font-size="12" fill="#1f2733" xml:space="preserve">construct_narrative  → story chapters (1 call)</text>
-<text x="1062" y="243" font-size="12" fill="#1f2733" xml:space="preserve">explore_creative_space → 10–12 ideas (1 call)</text>
-<text x="1062" y="260" font-size="12" fill="#1f2733" xml:space="preserve">embed_concepts       → vectors (1 call)</text>
-<text x="1062" y="277" font-size="12" fill="#1f2733" xml:space="preserve">write_production_notes → scripts, shots</text>
-<text x="1062" y="294" font-size="12" fill="#1f2733" xml:space="preserve">   (only for plan items without a script)</text>
-<rect x="730" y="470" width="240" height="240" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="742" y="492" font-size="13.5" font-weight="700" fill="#1f2733">Knowledge graph + GraphRAG</text>
-<text x="742" y="512" font-size="12" fill="#1f2733" xml:space="preserve">Typed nodes: evidence, claims,</text>
-<text x="742" y="529" font-size="12" fill="#1f2733" xml:space="preserve">segments, objectives, company</text>
-<text x="742" y="546" font-size="12" fill="#1f2733" xml:space="preserve">BM25 seeds (4) → 2-hop BFS</text>
-<text x="742" y="563" font-size="12" fill="#1f2733" xml:space="preserve">decay 0.55, budget 8 / chapter</text>
-<text x="742" y="580" font-size="12" fill="#1f2733" xml:space="preserve">Only retrieved facts reach</text>
-<text x="742" y="597" font-size="12" fill="#1f2733" xml:space="preserve">the story prompt</text>
-<rect x="990" y="600" width="240" height="110" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="1002" y="622" font-size="13.5" font-weight="700" fill="#1f2733">Claim verification</text>
-<text x="1002" y="642" font-size="12" fill="#1f2733" xml:space="preserve">Strip invented citations</text>
-<text x="1002" y="659" font-size="12" fill="#1f2733" xml:space="preserve">Basis from real sources</text>
-<text x="1002" y="676" font-size="12" fill="#1f2733" xml:space="preserve">Lexical support &lt; 0.45 → weak</text>
-<rect x="990" y="470" width="240" height="110" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="1002" y="492" font-size="13.5" font-weight="700" fill="#1f2733">Semantic similarity + MMR</text>
-<text x="1002" y="512" font-size="12" fill="#1f2733" xml:space="preserve">Cosine on embeddings, λ 0.7</text>
-<text x="1002" y="529" font-size="12" fill="#1f2733" xml:space="preserve">TF-IDF fallback, labelled</text>
-<text x="1002" y="546" font-size="12" fill="#1f2733" xml:space="preserve">Diversity measured, not claimed</text>
-<rect x="1250" y="470" width="260" height="140" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="1262" y="492" font-size="13.5" font-weight="700" fill="#1f2733">Production optimiser</text>
-<text x="1262" y="512" font-size="12" fill="#1f2733" xml:space="preserve">Exact search ≤ 16 ideas, else greedy</text>
-<text x="1262" y="529" font-size="12" fill="#1f2733" xml:space="preserve">Shared filming counted once</text>
-<text x="1262" y="546" font-size="12" fill="#1f2733" xml:space="preserve">verifyPlan() re-checks budget</text>
-<text x="1262" y="563" font-size="12" fill="#1f2733" xml:space="preserve">Deterministic replan: no model call</text>
-<rect x="1250" y="630" width="260" height="80" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="1262" y="652" font-size="13.5" font-weight="700" fill="#1f2733">validateWorkspace()</text>
-<text x="1262" y="672" font-size="12" fill="#1f2733" xml:space="preserve">34 invariants: schemas, approvals,</text>
-<text x="1262" y="689" font-size="12" fill="#1f2733" xml:space="preserve">citations, budgets, snapshots</text>
-<rect x="730" y="790" width="250" height="240" rx="3" fill="#f4f5f7" stroke="#1b2a4a" stroke-width="2"/>
-<text x="742" y="812" font-size="13.5" font-weight="700" fill="#1b2a4a">Immutable revisions</text>
-<text x="742" y="832" font-size="12" fill="#1f2733" xml:space="preserve">Numbered per document kind</text>
-<text x="742" y="849" font-size="12" fill="#1f2733" xml:space="preserve">Author: AI draft or human edit</text>
-<text x="742" y="866" font-size="12" fill="#1f2733" xml:space="preserve">deps_json: hash snapshot of every</text>
-<text x="742" y="883" font-size="12" fill="#1f2733" xml:space="preserve">item the revision relies on</text>
-<text x="742" y="900" font-size="12" fill="#1f2733" xml:space="preserve">meta_json: retrieval, selection</text>
-<text x="742" y="917" font-size="12" fill="#1f2733" xml:space="preserve">Full history kept</text>
-<rect x="1000" y="790" width="250" height="240" rx="3" fill="#f4f5f7" stroke="#1b2a4a" stroke-width="2"/>
-<text x="1012" y="812" font-size="13.5" font-weight="700" fill="#1b2a4a">Approval &amp; invalidation</text>
-<text x="1012" y="832" font-size="12" fill="#1f2733" xml:space="preserve">Human-only, exact current revision</text>
-<text x="1012" y="849" font-size="12" fill="#1f2733" xml:space="preserve">approver_type = 'human' (CHECK)</text>
-<text x="1012" y="866" font-size="12" fill="#1f2733" xml:space="preserve">Stale revision cannot be approved</text>
-<text x="1012" y="883" font-size="12" fill="#1f2733" xml:space="preserve">Changed fact → only dependent</text>
-<text x="1012" y="900" font-size="12" fill="#1f2733" xml:space="preserve">approvals revoked (targeted)</text>
-<text x="1012" y="917" font-size="12" fill="#1f2733" xml:space="preserve">impactOf(): reverse dependencies</text>
-<rect x="1270" y="790" width="240" height="240" rx="3" fill="#f4f5f7" stroke="#1b2a4a" stroke-width="2"/>
-<text x="1282" y="812" font-size="13.5" font-weight="700" fill="#1b2a4a">Finalisation</text>
-<text x="1282" y="832" font-size="12" fill="#1f2733" xml:space="preserve">Needs all 6 documents approved</text>
-<text x="1282" y="849" font-size="12" fill="#1f2733" xml:space="preserve">and current, budget re-verified</text>
-<text x="1282" y="866" font-size="12" fill="#1f2733" xml:space="preserve">Stores immutable snapshot</text>
-<text x="1282" y="883" font-size="12" fill="#1f2733" xml:space="preserve">(final_plans), idempotent</text>
-<text x="1282" y="900" font-size="12" fill="#1f2733" xml:space="preserve">Outdated plan → 409</text>
-<rect x="1590" y="110" width="270" height="120" rx="3" fill="#ffffff" stroke="#4a5563" stroke-width="1.3"/>
-<text x="1602" y="132" font-size="13.5" font-weight="700" fill="#1f2733">Verified model registry</text>
-<text x="1602" y="152" font-size="12" fill="#1f2733" xml:space="preserve">Fail-closed per role</text>
-<text x="1602" y="169" font-size="12" fill="#1f2733" xml:space="preserve">Unlisted model → generation stops</text>
-<text x="1602" y="186" font-size="12" fill="#1f2733" xml:space="preserve">No paid fallback</text>
-<rect x="1590" y="270" width="270" height="200" rx="3" fill="#e7eefa" stroke="#2f5d9e" stroke-width="1.3"/>
-<text x="1602" y="292" font-size="13.5" font-weight="700" fill="#1b2a4a">Ollama (local, localhost:11434)</text>
-<text x="1602" y="312" font-size="12" fill="#1f2733" xml:space="preserve">qwen2.5:7b · Apache-2.0</text>
-<text x="1602" y="329" font-size="12" fill="#1f2733" xml:space="preserve">  generation via /api/chat</text>
-<text x="1602" y="346" font-size="12" fill="#1f2733" xml:space="preserve">nomic-embed-text · Apache-2.0</text>
-<text x="1602" y="363" font-size="12" fill="#1f2733" xml:space="preserve">  embeddings via /api/embed</text>
-<text x="1602" y="380" font-size="12" fill="#1f2733" xml:space="preserve">Runs on the founder's machine</text>
-<path d="M1590 574 A135.0 14 0 0 1 1860 574 L1860 926 A135.0 14 0 0 1 1590 926 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.6"/>
-<path d="M1590 574 A135.0 14 0 0 0 1860 574" fill="none" stroke="#1b2a4a" stroke-width="1.6"/>
-<text x="1602" y="606" font-size="13.5" font-weight="700" fill="#1b2a4a">SQLite · node:sqlite</text>
-<text x="1602" y="626" font-size="12" fill="#1f2733" xml:space="preserve">data/offscript.db (WAL)</text>
-<text x="1602" y="643" font-size="12" fill="#1f2733" xml:space="preserve"></text>
-<text x="1602" y="660" font-size="12" fill="#1f2733" xml:space="preserve">workspaces (projects)</text>
-<text x="1602" y="677" font-size="12" fill="#1f2733" xml:space="preserve">documents</text>
-<text x="1602" y="694" font-size="12" fill="#1f2733" xml:space="preserve">revisions</text>
-<text x="1602" y="711" font-size="12" fill="#1f2733" xml:space="preserve">approvals</text>
-<text x="1602" y="728" font-size="12" fill="#1f2733" xml:space="preserve">reviews (send-back notes)</text>
-<text x="1602" y="745" font-size="12" fill="#1f2733" xml:space="preserve">evidence (+ retracted, superseded)</text>
-<text x="1602" y="762" font-size="12" fill="#1f2733" xml:space="preserve">relationships (citations)</text>
-<text x="1602" y="779" font-size="12" fill="#1f2733" xml:space="preserve">agent_runs (usage log)</text>
-<text x="1602" y="796" font-size="12" fill="#1f2733" xml:space="preserve">final_plans</text>
-<text x="1602" y="813" font-size="12" fill="#1f2733" xml:space="preserve">schema_version (migrations)</text>
-<path d="M185 180 L185 245" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#a-human)"/>
-<rect x="167" y="204" width="36" height="17" fill="#ffffff" stroke="none"/>
-<text x="185" y="216" font-size="11" text-anchor="middle" fill="#1b2a4a">uses</text>
-<path d="M325 410 L390 410" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="320" y="401" width="74" height="17" fill="#ffffff" stroke="none"/>
-<text x="358" y="414" font-size="11" text-anchor="middle" fill="#4a5563">fetch JSON</text>
-<path d="M325 910 L390 910" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#a-human)"/>
-<rect x="333" y="901" width="48" height="17" fill="#ffffff" stroke="none"/>
-<text x="358" y="914" font-size="11" text-anchor="middle" fill="#1b2a4a">decide</text>
-<path d="M650 410 L690 410 L690 270 L730 270" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="659" y="331" width="61" height="17" fill="#ffffff" stroke="none"/>
-<text x="690" y="344" font-size="11" text-anchor="middle" fill="#4a5563">generate</text>
-<path d="M1030 270 L1050 270" fill="none" stroke="#2f5d9e" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a-ai)"/>
-<path d="M520 710 L520 830" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<path d="M650 910 L730 910" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="666" y="901" width="48" height="17" fill="#ffffff" stroke="none"/>
-<text x="690" y="914" font-size="11" text-anchor="middle" fill="#4a5563">commit</text>
-<path d="M1105 390 L1105 456 L850 456 L850 470" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="928" y="447" width="100" height="17" fill="#ffffff" stroke="none"/>
-<text x="978" y="460" font-size="11" text-anchor="middle" fill="#4a5563">retrieve facts</text>
-<path d="M1110 390 L1110 470" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="1073" y="421" width="74" height="17" fill="#ffffff" stroke="none"/>
-<text x="1110" y="434" font-size="11" text-anchor="middle" fill="#4a5563">rank ideas</text>
-<path d="M1395 390 L1395 456 L1380 456 L1380 470" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="1348" y="414" width="93" height="17" fill="#ffffff" stroke="none"/>
-<text x="1395" y="427" font-size="11" text-anchor="middle" fill="#4a5563">fit to budget</text>
-<path d="M970 590 L980 590 L980 655 L990 655" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<path d="M1110 710 L1110 776 L855 776 L855 790" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<rect x="933" y="767" width="100" height="17" fill="#ffffff" stroke="none"/>
-<text x="982" y="780" font-size="11" text-anchor="middle" fill="#4a5563">verified draft</text>
-<path d="M980 910 L1000 910" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#a-data)"/>
-<path d="M1250 910 L1270 910" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#a-human)"/>
-<path d="M1725 230 L1725 270" fill="none" stroke="#2f5d9e" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a-ai)"/>
-<rect x="1678" y="241" width="93" height="17" fill="#ffffff" stroke="none"/>
-<text x="1725" y="254" font-size="11" text-anchor="middle" fill="#2f5d9e">verified only</text>
-<path d="M1510 270 L1550 270 L1550 370 L1590 370" fill="none" stroke="#2f5d9e" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a-ai)"/>
-<rect x="1529" y="311" width="42" height="17" fill="#ffffff" stroke="none"/>
-<text x="1550" y="324" font-size="11" text-anchor="middle" fill="#2f5d9e">calls</text>
-<path d="M1510 910 L1550 910 L1550 750 L1590 750" fill="none" stroke="#4a5563" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#a-store)"/>
-<rect x="1519" y="821" width="61" height="17" fill="#ffffff" stroke="none"/>
-<text x="1550" y="834" font-size="11" text-anchor="middle" fill="#4a5563">snapshot</text>
-<path d="M1510 670 L1550 670 L1550 750 L1590 750" fill="none" stroke="#4a5563" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#a-store)"/>
-<rect x="1526" y="701" width="48" height="17" fill="#ffffff" stroke="none"/>
-<text x="1550" y="714" font-size="11" text-anchor="middle" fill="#4a5563">audits</text>
-<rect x="1590" y="960" width="270" height="100" fill="#ffffff" stroke="#9aa5b4"/>
-<text x="1600" y="978" font-size="12" font-weight="700" fill="#1b2a4a">Legend</text>
-<rect x="1600" y="990" width="16" height="12" rx="2" fill="#e7eefa" stroke="#2f5d9e" stroke-width="1.5"/>
-<text x="1622" y="1000" font-size="10.5" fill="#1f2733">AI-driven (local model)</text>
-<rect x="1750" y="990" width="16" height="12" rx="2" fill="#ffffff" stroke="#4a5563" stroke-width="1.5"/>
-<text x="1772" y="1000" font-size="10.5" fill="#1f2733">Deterministic code</text>
-<rect x="1600" y="1012" width="16" height="12" rx="2" fill="#f4f5f7" stroke="#1b2a4a" stroke-width="1.5"/>
-<text x="1622" y="1022" font-size="10.5" fill="#1f2733">Governance gate</text>
-<rect x="1750" y="1012" width="16" height="12" rx="5" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.5"/>
-<text x="1772" y="1022" font-size="10.5" fill="#1f2733">Human decision</text>
-<path d="M1600 1046 L1630 1046" stroke="#2f5d9e" stroke-dasharray="6 4" stroke-width="1.6"/><text x="1636" y="1050" font-size="10.5" fill="#1f2733">model call</text>
-<path d="M1710 1046 L1740 1046" stroke="#4a5563" stroke-dasharray="2 3" stroke-width="1.6"/><text x="1746" y="1050" font-size="10.5" fill="#1f2733">persistence</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="700" viewBox="0 0 1480 700" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker><marker id="m-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d9e"/></marker><marker id="m-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1b2a4a"/></marker><marker id="m-store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker><marker id="m-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d9e"/></marker></defs>
+<rect width="1480" height="700" fill="#ffffff"/>
+<text x="30" y="38" font-size="22" font-weight="700" fill="#1b2a4a">Offscript · container view</text>
+<text x="30" y="60" font-size="13" fill="#4a5563">Everything runs on one machine with free local models. Numbered arrows follow one request.</text>
+<rect x="220" y="76" width="1240" height="600" fill="#f3f5f8" stroke="#a7b0bd" stroke-dasharray="5 4"/>
+<text x="234" y="100" font-size="13" font-weight="700" fill="#1b2a4a">Offscript (local, no paid services)</text>
+<rect x="30" y="250" width="160" height="100" rx="12" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<text x="110.0" y="284" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Founder</text>
+<text x="110.0" y="304" font-size="12" fill="#4a5563" text-anchor="middle">Gives input, reviews,</text>
+<text x="110.0" y="320" font-size="12" fill="#4a5563" text-anchor="middle">approves</text>
+<rect x="250" y="250" width="220" height="100" rx="4" fill="#ffffff" stroke="#6b7685" stroke-width="1.4"/>
+<text x="360.0" y="292" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">Web app</text>
+<text x="360.0" y="312" font-size="12" fill="#4a5563" text-anchor="middle">Next.js 16 · React 19</text>
+<rect x="250" y="400" width="220" height="90" rx="4" fill="#ffffff" stroke="#6b7685" stroke-width="1.4"/>
+<text x="360.0" y="437" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">CLI</text>
+<text x="360.0" y="457" font-size="12" fill="#4a5563" text-anchor="middle">Same core, same database</text>
+<rect x="540" y="250" width="220" height="100" rx="4" fill="#ffffff" stroke="#6b7685" stroke-width="1.4"/>
+<text x="650.0" y="292" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">API</text>
+<text x="650.0" y="312" font-size="12" fill="#4a5563" text-anchor="middle">Next.js route handlers</text>
+<rect x="830" y="230" width="260" height="140" rx="4" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="960.0" y="284" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Workflow engine</text>
+<text x="960.0" y="304" font-size="12" fill="#4a5563" text-anchor="middle">Six stages, schema-validated AI</text>
+<text x="960.0" y="320" font-size="12" fill="#4a5563" text-anchor="middle">drafts, retries, run logging</text>
+<rect x="640" y="450" width="170" height="80" rx="4" fill="#ffffff" stroke="#4a5563" stroke-width="1.4"/>
+<text x="725.0" y="482" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">GraphRAG</text>
+<text x="725.0" y="502" font-size="12" fill="#4a5563" text-anchor="middle">BM25 + 2-hop graph</text>
+<rect x="830" y="450" width="170" height="80" rx="4" fill="#ffffff" stroke="#4a5563" stroke-width="1.4"/>
+<text x="915.0" y="482" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">MMR shortlist</text>
+<text x="915.0" y="502" font-size="12" fill="#4a5563" text-anchor="middle">Diverse ideas</text>
+<rect x="1020" y="450" width="150" height="80" rx="4" fill="#ffffff" stroke="#4a5563" stroke-width="1.4"/>
+<text x="1095.0" y="482" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">Optimiser</text>
+<text x="1095.0" y="502" font-size="12" fill="#4a5563" text-anchor="middle">Fits filming time</text>
+<rect x="1190" y="110" width="240" height="100" rx="4" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="1310.0" y="152" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Ollama</text>
+<text x="1310.0" y="172" font-size="12" fill="#4a5563" text-anchor="middle">qwen2.5:7b · nomic-embed-text</text>
+<rect x="1190" y="280" width="240" height="100" rx="4" fill="#ffffff" stroke="#1b2a4a" stroke-width="2.2"/>
+<text x="1310.0" y="322" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Versions &amp; approvals</text>
+<text x="1310.0" y="342" font-size="12" fill="#4a5563" text-anchor="middle">Human approves exact version</text>
+<path d="M1190 462 A120.0 12 0 0 1 1430 462 L1430 598 A120.0 12 0 0 1 1190 598 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="1.8"/>
+<path d="M1190 462 A120.0 12 0 0 0 1430 462" fill="none" stroke="#1b2a4a" stroke-width="1.8"/>
+<text x="1310.0" y="520" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">SQLite</text>
+<text x="1310.0" y="540" font-size="12" fill="#4a5563" text-anchor="middle">Projects, versions, approvals,</text>
+<text x="1310.0" y="556" font-size="12" fill="#4a5563" text-anchor="middle">evidence, runs, final plans</text>
+<path d="M190 300 L250 300" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<rect x="198" y="290" width="45" height="19" fill="#ffffff"/>
+<text x="220" y="304" font-size="12" text-anchor="middle" fill="#1b2a4a">1 use</text>
+<path d="M110 350 L110 445 L250 445" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M470 300 L540 300" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="479" y="290" width="52" height="19" fill="#ffffff"/>
+<text x="505" y="304" font-size="12" text-anchor="middle" fill="#4a5563">2 JSON</text>
+<path d="M760 300 L795 300 L795 310 L830 310" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="755" y="290" width="45" height="19" fill="#ffffff"/>
+<text x="778" y="304" font-size="12" text-anchor="middle" fill="#4a5563">3 run</text>
+<path d="M470 445 L650 445 L650 356 L830 356" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="514" y="435" width="91" height="19" fill="#ffffff"/>
+<text x="560" y="449" font-size="12" text-anchor="middle" fill="#4a5563">direct calls</text>
+<path d="M1038 230 L1038 160 L1190 160" fill="none" stroke="#2f5d9e" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m-ai)"/>
+<rect x="1078" y="150" width="71" height="19" fill="#ffffff"/>
+<text x="1114" y="164" font-size="12" text-anchor="middle" fill="#2f5d9e">4 prompts</text>
+<path d="M869 370 L869 436 L725 436 L725 450" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="765" y="426" width="65" height="19" fill="#ffffff"/>
+<text x="797" y="440" font-size="12" text-anchor="middle" fill="#4a5563">retrieve</text>
+<path d="M916 370 L915 450" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="896" y="400" width="38" height="19" fill="#ffffff"/>
+<text x="915" y="414" font-size="12" text-anchor="middle" fill="#4a5563">rank</text>
+<path d="M1082 370 L1082 436 L1095 436 L1095 450" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="1050" y="393" width="65" height="19" fill="#ffffff"/>
+<text x="1082" y="407" font-size="12" text-anchor="middle" fill="#4a5563">optimise</text>
+<path d="M1090 330 L1190 330" fill="none" stroke="#4a5563" stroke-width="1.6" marker-end="url(#m-flow)"/>
+<rect x="1108" y="320" width="65" height="19" fill="#ffffff"/>
+<text x="1140" y="334" font-size="12" text-anchor="middle" fill="#4a5563">5 commit</text>
+<path d="M1310 380 L1310 450" fill="none" stroke="#4a5563" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#m-store)"/>
+<rect x="1281" y="405" width="58" height="19" fill="#ffffff"/>
+<text x="1310" y="419" font-size="12" text-anchor="middle" fill="#4a5563">persist</text>
+<text x="30" y="560" font-size="12" font-weight="700" fill="#1b2a4a">Legend</text>
+<rect x="30" y="574" width="18" height="12" rx="5" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<text x="56" y="584" font-size="11.5" fill="#1f2733">Person</text>
+<rect x="30" y="594" width="18" height="12" rx="2" fill="#ffffff" stroke="#6b7685" stroke-width="1.4"/>
+<text x="56" y="604" font-size="11.5" fill="#1f2733">Application</text>
+<rect x="30" y="614" width="18" height="12" rx="2" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="56" y="624" font-size="11.5" fill="#1f2733">AI-driven</text>
+<rect x="30" y="634" width="18" height="12" rx="2" fill="#ffffff" stroke="#4a5563" stroke-width="1.4"/>
+<text x="56" y="644" font-size="11.5" fill="#1f2733">Deterministic</text>
+<rect x="30" y="654" width="18" height="12" rx="2" fill="#ffffff" stroke="#1b2a4a" stroke-width="2.2"/>
+<text x="56" y="664" font-size="11.5" fill="#1f2733">Approval gate</text>
 </svg>

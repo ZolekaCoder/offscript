@@ -1,169 +1,106 @@
-"""Generates docs/architecture.drawio and docs/architecture.svg from one layout, so both always match.
+"""Generates the Offscript architecture views as draw.io + SVG from one layout, so both always match.
 Run: python3 docs/architecture/generate.py   (no dependencies)
-Every box names code that exists in src/ (paths in labels)."""
+  docs/architecture.{drawio,svg}  container view (C4 level 2)
+  docs/workflow.{drawio,svg}      workflow view: stages and human approval gates
+Every box names something implemented in src/."""
 from xml.sax.saxutils import escape
+import os
+
+NAVY, BLUE, INK, MUTED, LINE, ZONE, WHITE = "#1b2a4a", "#2f5d9e", "#1f2733", "#4a5563", "#a7b0bd", "#f3f5f8", "#ffffff"
+KIND = {  # fill, stroke, stroke width, title colour
+    "human": ("#ffffff", NAVY, 2, NAVY),
+    "app": ("#ffffff", "#6b7685", 1.4, INK),
+    "ai": ("#e6eefa", BLUE, 1.6, NAVY),
+    "det": ("#ffffff", "#4a5563", 1.4, INK),
+    "gov": ("#ffffff", NAVY, 2.2, NAVY),
+    "store": ("#ffffff", NAVY, 1.8, NAVY),
+    "gate": ("#ffffff", NAVY, 2, NAVY),
+}
+ECOL = {"flow": MUTED, "ai": BLUE, "human": NAVY, "store": MUTED, "loop": BLUE}
+EDASH = {"flow": "", "ai": "6 4", "human": "", "store": "2 3", "loop": "6 4"}
 
 def qa(t):
     return escape(t, {'"': "&quot;"})
-import os
 
-W, H = 1900, 1120
-NAVY, BLUE, MID, GREY, LINE, INK, WHITE = "#1b2a4a", "#2f5d9e", "#5b7fb8", "#eef1f5", "#9aa5b4", "#1f2733", "#ffffff"
-STYLE = {  # kind -> (fill, stroke, font colour, dashed)
-    "human": ("#ffffff", NAVY, NAVY, False),
-    "ui": ("#ffffff", "#7d8794", INK, False),
-    "api": ("#ffffff", "#7d8794", INK, False),
-    "ai": ("#e7eefa", BLUE, NAVY, False),
-    "det": ("#ffffff", "#4a5563", INK, False),
-    "gov": ("#f4f5f7", NAVY, NAVY, False),
-    "store": ("#ffffff", NAVY, NAVY, False),
-    "infra": ("#e7eefa", BLUE, NAVY, False),
+# ---------------- view 1: containers ----------------
+CONTAINER = {
+    "size": (1480, 700),
+    "title": "Offscript · container view",
+    "subtitle": "Everything runs on one machine with free local models. Numbered arrows follow one request.",
+    "zones": [(220, 76, 1240, 600, "Offscript (local, no paid services)")],
+    "nodes": {
+        "founder": (30, 250, 160, 100, "human", "Founder", "Gives input, reviews,\napproves"),
+        "web": (250, 250, 220, 100, "app", "Web app", "Next.js 16 · React 19"),
+        "cli": (250, 400, 220, 90, "app", "CLI", "Same core, same database"),
+        "api": (540, 250, 220, 100, "app", "API", "Next.js route handlers"),
+        "engine": (830, 230, 260, 140, "ai", "Workflow engine", "Six stages, schema-validated AI\ndrafts, retries, run logging"),
+        "graph": (640, 450, 170, 80, "det", "GraphRAG", "BM25 + 2-hop graph"),
+        "mmr": (830, 450, 170, 80, "det", "MMR shortlist", "Diverse ideas"),
+        "opt": (1020, 450, 150, 80, "det", "Optimiser", "Fits filming time"),
+        "ollama": (1190, 110, 240, 100, "ai", "Ollama", "qwen2.5:7b · nomic-embed-text"),
+        "versions": (1190, 280, 240, 100, "gov", "Versions & approvals", "Human approves exact version"),
+        "db": (1190, 450, 240, 160, "store", "SQLite", "Projects, versions, approvals,\nevidence, runs, final plans"),
+    },
+    "edges": [
+        ("founder", "r", "web", "l", "1 use", "human"),
+        ("founder", "b", "cli", "l", "", "human"),
+        ("web", "r", "api", "l", "2 JSON", "flow"),
+        ("api", "r", "engine", "l:0.5714", "3 run", "flow"),
+        ("cli", "r", "engine", "l:0.9", "direct calls", "flow"),
+        ("engine", "t:0.8", "ollama", "l", "4 prompts", "ai"),
+        ("engine", "b:0.15", "graph", "t", "retrieve", "flow"),
+        ("engine", "b:0.33", "mmr", "t", "rank", "flow"),
+        ("engine", "b:0.97", "opt", "t", "optimise", "flow"),
+        ("engine", "r:0.714", "versions", "l", "5 commit", "flow"),
+        ("versions", "b", "db", "t", "persist", "store"),
+    ],
+    "legend": (30, 560),
 }
 
-# boundaries: (x, y, w, h, title)
-ZONES = [
-    (20, 70, 330, 1000, "Clients"),
-    (370, 70, 300, 1000, "API boundary · src/app/api"),
-    (690, 70, 860, 1000, "Shared core · src/core (used by web and CLI)"),
-    (1570, 70, 310, 1000, "Local infrastructure (no paid services)"),
+# ---------------- view 2: workflow ----------------
+STAGES = [
+    ("Your answers", "Founder input", "human"),
+    ("My business", "AI draft · cited claims", "ai"),
+    ("My audience", "AI draft · segments", "ai"),
+    ("Story Studio", "AI + GraphRAG", "ai"),
+    ("Content ideas", "AI + MMR · Creative Edit", "ai"),
+    ("Production plan", "Optimiser + AI scripts", "det"),
+    ("Finalised plan", "Immutable snapshot", "gov"),
 ]
-SUBZONES = [
-    (710, 110, 820, 300, "Agent orchestration · src/core/ai"),
-    (710, 430, 820, 300, "Deterministic processing · src/core/algo, validate.ts"),
-    (710, 750, 820, 300, "Provenance, versioning & approval · src/core/repo.ts"),
-]
-
-# nodes: id -> (x, y, w, h, kind, title, lines)
-N = {
-    "founder": (45, 110, 280, 70, "human", "Founder (human)", ["Answers, reviews, approves, finalises"]),
-    "web": (45, 245, 280, 330, "ui", "Web app · Next.js 16 / React 19", [
-        "Home: projects, example project",
-        "Your answers (onboarding form)",
-        "My business · My audience",
-        "  claims labelled by evidence basis",
-        "Story Studio · knowledge graph view",
-        "Content ideas + The Creative Edit",
-        "  keep / pass review, undo",
-        "Production: filming sessions,",
-        "  schedule, scripts, finalise",
-        "Settings: models, runs, tokens",
-    ]),
-    "cli": (45, 590, 280, 120, "ui", "CLI · src/cli/offscript.ts", [
-        "doctor · demo · plan · impact", "history · validate · usage · models", "approval only on TTY 'y' or --yes"]),
-    "decide": (45, 765, 280, 290, "human", "Human decision checkpoints", [
-        "1  Confirm onboarding answers",
-        "2  Approve / send back each draft",
-        "   (exact revision only)",
-        "3  Edit claims, story, selection",
-        "4  Creative Edit: keep or pass",
-        "5  Approve production plan",
-        "6  Finalise plan (all 6 approved,",
-        "   budget re-verified)",
-    ]),
-    "routes": (390, 110, 260, 600, "api", "JSON API (handle(): typed errors)", [
-        "/api/projects  create · open · example",
-        "/api/onboarding  autosave · confirm",
-        "/api/docs/[kind]/generate",
-        "/api/docs/[kind]/revisions",
-        "/api/docs/[kind]/approve",
-        "/api/docs/[kind]/reject",
-        "/api/concepts/selection",
-        "/api/plan/finalise  check · finalise",
-        "/api/evidence  add · retract",
-        "/api/impact  what depends on this",
-        "/api/state · /api/workspace",
-        "",
-        "Current project: httpOnly cookie",
-        "Errors → 409 stale · 412 precondition",
-        "  422 validation · 502 invalid output",
-        "  503 model unavailable",
-    ]),
-    "guard": (390, 830, 260, 160, "det", "State-machine guards", [
-        "requireApproved(): a stage runs only", "on approved upstream documents", "Per-project, per-kind locks", "Valid state kept on any failure"]),
-    "runtool": (730, 150, 300, 240, "ai", "runTool() agent loop", [
-        "Bounded tool call per stage", "JSON schema from Zod (z.toJSONSchema)",
-        "Validate → retry with error (max 2)", "Untrusted DATA block, cite-only rules",
-        "Log provider, model, tokens,", "duration, failures (agent_runs)"]),
-    "tools": (1050, 150, 460, 240, "ai", "Workflow stages (tools)", [
-        "draft_brand_dna      → My business",
-        "analyse_audience     → My audience",
-        "construct_narrative  → story chapters (1 call)",
-        "explore_creative_space → 10–12 ideas (1 call)",
-        "embed_concepts       → vectors (1 call)",
-        "write_production_notes → scripts, shots",
-        "   (only for plan items without a script)",
-    ]),
-    "graph": (730, 470, 240, 240, "det", "Knowledge graph + GraphRAG", [
-        "Typed nodes: evidence, claims,", "segments, objectives, company",
-        "BM25 seeds (4) → 2-hop BFS", "decay 0.55, budget 8 / chapter",
-        "Only retrieved facts reach", "the story prompt"]),
-    "verify": (990, 600, 240, 110, "det", "Claim verification", [
-        "Strip invented citations", "Basis from real sources", "Lexical support < 0.45 → weak"]),
-    "mmr": (990, 470, 240, 110, "det", "Semantic similarity + MMR", [
-        "Cosine on embeddings, λ 0.7", "TF-IDF fallback, labelled", "Diversity measured, not claimed"]),
-    "opt": (1250, 470, 260, 140, "det", "Production optimiser", [
-        "Exact search ≤ 16 ideas, else greedy", "Shared filming counted once",
-        "verifyPlan() re-checks budget", "Deterministic replan: no model call"]),
-    "valid": (1250, 630, 260, 80, "det", "validateWorkspace()", ["34 invariants: schemas, approvals,", "citations, budgets, snapshots"]),
-    "revs": (730, 790, 250, 240, "gov", "Immutable revisions", [
-        "Numbered per document kind", "Author: AI draft or human edit",
-        "deps_json: hash snapshot of every", "item the revision relies on",
-        "meta_json: retrieval, selection", "Full history kept"]),
-    "approve": (1000, 790, 250, 240, "gov", "Approval & invalidation", [
-        "Human-only, exact current revision", "approver_type = 'human' (CHECK)",
-        "Stale revision cannot be approved", "Changed fact → only dependent",
-        "approvals revoked (targeted)", "impactOf(): reverse dependencies"]),
-    "final": (1270, 790, 240, 240, "gov", "Finalisation", [
-        "Needs all 6 documents approved", "and current, budget re-verified",
-        "Stores immutable snapshot", "(final_plans), idempotent",
-        "Outdated plan → 409"]),
-    "registry": (1590, 110, 270, 120, "det", "Verified model registry", [
-        "Fail-closed per role", "Unlisted model → generation stops", "No paid fallback"]),
-    "ollama": (1590, 270, 270, 200, "infra", "Ollama (local, localhost:11434)", [
-        "qwen2.5:7b · Apache-2.0", "  generation via /api/chat",
-        "nomic-embed-text · Apache-2.0", "  embeddings via /api/embed",
-        "Runs on the founder's machine"]),
-    "db": (1590, 560, 270, 380, "store", "SQLite · node:sqlite", [
-        "data/offscript.db (WAL)", "",
-        "workspaces (projects)", "documents", "revisions", "approvals", "reviews (send-back notes)",
-        "evidence (+ retracted, superseded)", "relationships (citations)", "agent_runs (usage log)",
-        "final_plans", "schema_version (migrations)"]),
+wf_nodes, wf_edges = {}, []
+for i, (t, d, k) in enumerate(STAGES):
+    x = 30 + i * 205
+    wf_nodes[f"s{i}"] = (x, 100, 148, 90, k, t, d)
+    if i < len(STAGES) - 1:
+        wf_nodes[f"g{i}"] = (x + 165, 125, 22, 40, "gate", "", "")
+        wf_edges.append((f"s{i}", "r", f"g{i}", "l", "", "human"))
+        wf_edges.append((f"g{i}", "r", f"s{i + 1}", "l", "", "human"))
+wf_edges.append(("s5", "b", "s1", "b", "A changed fact revokes only the approvals that depend on it", "loop"))
+WORKFLOW = {
+    "size": (1480, 320),
+    "title": "Offscript · workflow and human approval gates",
+    "subtitle": "Each stage starts only from approved stages. Diamond = the founder approves the exact version, or sends it back with a note.",
+    "zones": [],
+    "nodes": wf_nodes,
+    "edges": wf_edges,
+    "legend": None,
+    "loop_y": 255,
 }
 
-# edges: (src, src_side, dst, dst_side, label, kind)  kind: data | ai | human | store
-E = [
-    ("founder", "b", "web", "t", "uses", "human"),
-    ("web", "r", "routes", "l", "fetch JSON", "data"),
-    ("cli", "r", "routes", "l", "", "skip"),
-    ("decide", "r", "guard", "l", "decide", "human"),
-    ("routes", "r", "runtool", "l", "generate", "data"),
-    ("runtool", "r", "tools", "l", "", "ai"),
-    ("tools", "t", "registry", "t", "", "skip"),
-    ("routes", "b", "guard", "t", "", "data"),
-    ("guard", "r", "revs", "l", "commit", "data"),
-    ("tools", "b:0.12", "graph", "t", "retrieve facts", "data"),
-    ("tools", "b:0.13", "mmr", "t", "rank ideas", "data"),
-    ("tools", "b:0.75", "opt", "t", "fit to budget", "data"),
-    ("graph", "r", "verify", "l", "", "data"),
-    ("verify", "b", "revs", "t", "verified draft", "data"),
-    ("revs", "r", "approve", "l", "", "data"),
-    ("approve", "r", "final", "l", "", "human"),
-    ("registry", "b", "ollama", "t", "verified only", "ai"),
-    ("tools", "r", "ollama", "l", "calls", "ai"),
-    ("final", "r", "db", "l", "snapshot", "store"),
-    ("revs", "b", "db", "b", "", "skip"),
-    ("valid", "r", "db", "l", "audits", "store"),
-]
-
-def side(n, s):
+# ---------------- geometry ----------------
+def side(N, n, s):
     x, y, w, h = N[n][:4]
     s, _, f = s.partition(":")
     f = float(f) if f else 0.5
     return {"l": (x, y + h * f), "r": (x + w, y + h * f), "t": (x + w * f, y), "b": (x + w * f, y + h)}[s]
 
-def route(a, sa, b, sb):
-    (x1, y1), (x2, y2) = side(a, sa), side(b, sb)
+def route(view, a, sa, b, sb):
+    N = view["nodes"]
+    (x1, y1), (x2, y2) = side(N, a, sa), side(N, b, sb)
     sa, sb = sa[0], sb[0]
+    if sa == "b" and sb == "b":  # feedback loop under the row
+        ly = view.get("loop_y", max(y1, y2) + 40)
+        return [(x1, y1), (x1, ly), (x2, ly), (x2, y2)]
     if sa in "lr" and sb in "lr":
         if abs(y1 - y2) < 2: return [(x1, y1), (x2, y2)]
         mx = (x1 + x2) / 2
@@ -172,104 +109,99 @@ def route(a, sa, b, sb):
         if abs(x1 - x2) < 2: return [(x1, y1), (x2, y2)]
         my = y2 - 14 if y2 > y1 else (y1 + y2) / 2
         return [(x1, y1), (x1, my), (x2, my), (x2, y2)]
-    if sa in "lr":  # horizontal then vertical
-        return [(x1, y1), (x2, y1), (x2, y2)]
+    if sa in "lr": return [(x1, y1), (x2, y1), (x2, y2)]
     return [(x1, y1), (x1, y2), (x2, y2)]
 
-ECOL = {"data": "#4a5563", "ai": BLUE, "human": NAVY, "store": "#4a5563"}
-EDASH = {"data": "", "ai": "6 4", "human": "", "store": "2 3"}
-
 # ---------------- SVG ----------------
-def svg():
+def svg(view):
+    W, H = view["size"]
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Helvetica, Arial, sans-serif">',
-         '<defs>' + "".join(f'<marker id="a-{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c}"/></marker>' for k, c in ECOL.items()) + '</defs>',
+         "<defs>" + "".join(f'<marker id="m-{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c}"/></marker>' for k, c in ECOL.items()) + "</defs>",
          f'<rect width="{W}" height="{H}" fill="{WHITE}"/>',
-         f'<text x="20" y="38" font-size="24" font-weight="700" fill="{NAVY}">Offscript · system architecture</text>',
-         f'<text x="20" y="58" font-size="13" fill="#4a5563">Company knowledge → human-approved content production plan. Every box is implemented code; paths refer to src/.</text>']
-    for x, y, w, h, t in ZONES:
-        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{GREY}" stroke="{LINE}" stroke-width="1"/>')
-        o.append(f'<text x="{x + 12}" y="{y + 22}" font-size="13" font-weight="700" fill="{NAVY}">{escape(t)}</text>')
-    for x, y, w, h, t in SUBZONES:
-        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#f8f9fb" stroke="{LINE}" stroke-dasharray="4 3"/>')
-        o.append(f'<text x="{x + 10}" y="{y + h - 7}" font-size="11.5" font-weight="700" fill="#4a5563">{escape(t)}</text>')
-    for k, (x, y, w, h, kind, title, lines) in N.items():
-        fill, stroke, fc, _ = STYLE[kind]
+         f'<text x="30" y="38" font-size="22" font-weight="700" fill="{NAVY}">{escape(view["title"])}</text>',
+         f'<text x="30" y="60" font-size="13" fill="{MUTED}">{escape(view["subtitle"])}</text>']
+    for x, y, w, h, t in view["zones"]:
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{ZONE}" stroke="{LINE}" stroke-dasharray="5 4"/>')
+        o.append(f'<text x="{x + 14}" y="{y + 24}" font-size="13" font-weight="700" fill="{NAVY}">{escape(t)}</text>')
+    for k, (x, y, w, h, kind, title, desc) in view["nodes"].items():
+        fill, stroke, sw, tc = KIND[kind]
+        cx = x + w / 2
+        if kind == "gate":
+            o.append(f'<path d="M{cx} {y} L{x + w} {y + h / 2} L{cx} {y + h} L{x} {y + h / 2} Z" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+            continue
         if kind == "store":
-            ry = 14
-            o.append(f'<path d="M{x} {y + ry} A{w / 2} {ry} 0 0 1 {x + w} {y + ry} L{x + w} {y + h - ry} A{w / 2} {ry} 0 0 1 {x} {y + h - ry} Z" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>')
-            o.append(f'<path d="M{x} {y + ry} A{w / 2} {ry} 0 0 0 {x + w} {y + ry}" fill="none" stroke="{stroke}" stroke-width="1.6"/>')
-            ty = y + 2 * ry + 18
+            r = 12
+            o.append(f'<path d="M{x} {y + r} A{w / 2} {r} 0 0 1 {x + w} {y + r} L{x + w} {y + h - r} A{w / 2} {r} 0 0 1 {x} {y + h - r} Z" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+            o.append(f'<path d="M{x} {y + r} A{w / 2} {r} 0 0 0 {x + w} {y + r}" fill="none" stroke="{stroke}" stroke-width="{sw}"/>')
         else:
-            rx = 10 if kind == "human" else 3
-            sw = 2 if kind in ("human", "gov") else 1.3
-            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
-            ty = y + 22
-        o.append(f'<text x="{x + 12}" y="{ty}" font-size="13.5" font-weight="700" fill="{fc}">{escape(title)}</text>')
+            o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{12 if kind == "human" else 4}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+        lines = desc.split("\n")
+        top = y + h / 2 - (len(lines) * 16) / 2 + (6 if kind == "store" else 0)
+        o.append(f'<text x="{cx}" y="{top:.0f}" font-size="15" font-weight="700" fill="{tc}" text-anchor="middle">{escape(title)}</text>')
         for i, ln in enumerate(lines):
-            o.append(f'<text x="{x + 12}" y="{ty + 20 + i * 17}" font-size="12" fill="{INK}" xml:space="preserve">{escape(ln)}</text>')
-    for a, sa, b, sb, label, kind in E:
-        if kind == "skip": continue
-        pts = route(a, sa, b, sb)
+            o.append(f'<text x="{cx}" y="{top + 20 + i * 16:.0f}" font-size="12" fill="{MUTED}" text-anchor="middle">{escape(ln)}</text>')
+    for a, sa, b, sb, label, kind in view["edges"]:
+        pts = route(view, a, sa, b, sb)
         d = "M" + " L".join(f"{px:.0f} {py:.0f}" for px, py in pts)
         dash = f' stroke-dasharray="{EDASH[kind]}"' if EDASH[kind] else ""
-        o.append(f'<path d="{d}" fill="none" stroke="{ECOL[kind]}" stroke-width="1.6"{dash} marker-end="url(#a-{kind})"/>')
+        o.append(f'<path d="{d}" fill="none" stroke="{ECOL[kind]}" stroke-width="1.6"{dash} marker-end="url(#m-{kind})"/>')
         if label:
-            # label on the longest segment
             segs = list(zip(pts, pts[1:]))
-            (p1, p2) = max(segs, key=lambda s: abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1]))
+            p1, p2 = max(segs, key=lambda s: abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1]))
             lx, ly = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
-            tw = len(label) * 6.4 + 10
-            o.append(f'<rect x="{lx - tw / 2:.0f}" y="{ly - 9:.0f}" width="{tw:.0f}" height="17" fill="{WHITE}" stroke="none"/>')
-            o.append(f'<text x="{lx:.0f}" y="{ly + 4:.0f}" font-size="11" text-anchor="middle" fill="{ECOL[kind]}">{escape(label)}</text>')
-    # legend
-    lx, ly = 1590, 960
-    o.append(f'<rect x="{lx}" y="{ly}" width="270" height="100" fill="{WHITE}" stroke="{LINE}"/>')
-    o.append(f'<text x="{lx + 10}" y="{ly + 18}" font-size="12" font-weight="700" fill="{NAVY}">Legend</text>')
-    items = [("ai", "AI-driven (local model)"), ("det", "Deterministic code"), ("gov", "Governance gate"), ("human", "Human decision")]
-    for i, (k, t) in enumerate(items):
-        fill, stroke, _, _ = STYLE[k]
-        cx, cy = lx + 10 + (i % 2) * 150, ly + 30 + (i // 2) * 22
-        o.append(f'<rect x="{cx}" y="{cy}" width="16" height="12" rx="{5 if k == "human" else 2}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
-        o.append(f'<text x="{cx + 22}" y="{cy + 10}" font-size="10.5" fill="{INK}">{t}</text>')
-    o.append(f'<path d="M{lx + 10} {ly + 86} L{lx + 40} {ly + 86}" stroke="{BLUE}" stroke-dasharray="6 4" stroke-width="1.6"/><text x="{lx + 46}" y="{ly + 90}" font-size="10.5" fill="{INK}">model call</text>')
-    o.append(f'<path d="M{lx + 120} {ly + 86} L{lx + 150} {ly + 86}" stroke="#4a5563" stroke-dasharray="2 3" stroke-width="1.6"/><text x="{lx + 156}" y="{ly + 90}" font-size="10.5" fill="{INK}">persistence</text>')
+            tw = len(label) * 6.6 + 12
+            o.append(f'<rect x="{lx - tw / 2:.0f}" y="{ly - 10:.0f}" width="{tw:.0f}" height="19" fill="{WHITE}"/>')
+            o.append(f'<text x="{lx:.0f}" y="{ly + 4:.0f}" font-size="12" text-anchor="middle" fill="{ECOL[kind]}">{escape(label)}</text>')
+    if view["legend"]:
+        lx, ly = view["legend"]
+        o.append(f'<text x="{lx}" y="{ly}" font-size="12" font-weight="700" fill="{NAVY}">Legend</text>')
+        items = [("human", "Person"), ("app", "Application"), ("ai", "AI-driven"), ("det", "Deterministic"), ("gov", "Approval gate")]
+        for i, (k, t) in enumerate(items):
+            fill, stroke, sw, _ = KIND[k]
+            yy = ly + 14 + i * 20
+            o.append(f'<rect x="{lx}" y="{yy}" width="18" height="12" rx="{5 if k == "human" else 2}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+            o.append(f'<text x="{lx + 26}" y="{yy + 10}" font-size="11.5" fill="{INK}">{t}</text>')
     o.append("</svg>")
     return "\n".join(o)
 
 # ---------------- draw.io ----------------
-def drawio():
-    cells, n = [], [2]
+def drawio(view):
+    W, H = view["size"]
+    cells, n = [], [0]
     def nid():
-        n[0] += 1; return f"c{n[0]}"
-    def label_html(title, lines):
-        body = "<br>".join(escape(l).replace(" ", "&nbsp;") if l.startswith(" ") else escape(l) for l in lines)
-        return qa(f"<b>{escape(title)}</b><br><font style=\"font-size:11px\">{body}</font>")
-    cells.append(f'<mxCell id="title" value="{escape("<b>Offscript · system architecture</b>")}" style="text;html=1;fontSize=22;fontColor={NAVY};align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="20" y="16" width="800" height="30" as="geometry"/></mxCell>')
-    for x, y, w, h, t in ZONES + SUBZONES:
-        dashed = "dashed=1;" if (x, y, w, h, t) in SUBZONES else ""
-        fill = "#f8f9fb" if dashed else GREY
-        valign = "bottom" if dashed else "top"
-        cells.append(f'<mxCell id="{nid()}" value="{escape(t)}" style="rounded=0;whiteSpace=wrap;html=1;fillColor={fill};strokeColor={LINE};{dashed}verticalAlign={valign};align=left;spacingLeft=10;fontStyle=1;fontSize=12;fontColor={NAVY};" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
-    for k, (x, y, w, h, kind, title, lines) in N.items():
-        fill, stroke, fc, _ = STYLE[kind]
-        shape = "shape=cylinder3;boundedLbl=1;size=14;" if kind == "store" else ("rounded=1;arcSize=8;" if kind == "human" else "rounded=0;")
-        sw = 2 if kind in ("human", "gov", "store") else 1
-        cells.append(f'<mxCell id="{k}" value="{label_html(title, lines)}" style="{shape}whiteSpace=wrap;html=1;fillColor={fill};strokeColor={stroke};strokeWidth={sw};fontColor={fc};align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontSize=13;" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
+        n[0] += 1
+        return f"e{n[0]}"
+    title_html = f"<b>{escape(view['title'])}</b><br><font style=\"font-size:12px\" color=\"#4a5563\">{escape(view['subtitle'])}</font>"
+    cells.append(f'<mxCell id="title" value="{qa(title_html)}" style="text;html=1;fontSize=20;fontColor={NAVY};align=left;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="30" y="14" width="1200" height="50" as="geometry"/></mxCell>')
+    for x, y, w, h, t in view["zones"]:
+        cells.append(f'<mxCell id="{nid()}" value="{qa(t)}" style="rounded=0;html=1;fillColor={ZONE};strokeColor={LINE};dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=13;fontColor={NAVY};" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
+    for k, (x, y, w, h, kind, title, desc) in view["nodes"].items():
+        fill, stroke, sw, tc = KIND[kind]
+        shape = {"store": "shape=cylinder3;boundedLbl=1;size=12;", "gate": "rhombus;", "human": "rounded=1;arcSize=12;"}.get(kind, "rounded=1;arcSize=4;")
+        val = "" if kind == "gate" else qa(f"<b>{escape(title)}</b><br><font style=\"font-size:12px\" color=\"#4a5563\">{escape(desc).replace(chr(10), '<br>')}</font>")
+        cells.append(f'<mxCell id="{k}" value="{val}" style="{shape}whiteSpace=wrap;html=1;fillColor={fill};strokeColor={stroke};strokeWidth={sw};fontColor={tc};fontSize=15;" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry"/></mxCell>')
     pos = {"l": (0, 0.5), "r": (1, 0.5), "t": (0.5, 0), "b": (0.5, 1)}
-    for a, sa, b, sb, label, kind in E:
-        if kind == "skip": continue
-        ex, ey = pos[sa[0]]; nx, ny = pos[sb[0]]
-        if ":" in sa:
-            f = float(sa.split(":")[1]); ex, ey = (f, ey) if sa[0] in "tb" else (ex, f)
-        dash = "dashed=1;dashPattern=6 4;" if kind == "ai" else ("dashed=1;dashPattern=2 3;" if kind == "store" else "")
-        cells.append(f'<mxCell id="{nid()}" value="{escape(label)}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor={ECOL[kind]};strokeWidth=1.5;fontColor={ECOL[kind]};fontSize=11;labelBackgroundColor=#ffffff;exitX={ex};exitY={ey};entryX={nx};entryY={ny};{dash}" edge="1" parent="1" source="{a}" target="{b}"><mxGeometry relative="1" as="geometry"/></mxCell>')
-    body = "".join(cells)
-    return (f'<mxfile host="offscript-generator" type="device"><diagram id="arch" name="Architecture">'
+    def anchor(s):
+        px, py = pos[s[0]]
+        if ":" in s:
+            f = float(s.split(":")[1])
+            px, py = (f, py) if s[0] in "tb" else (px, f)
+        return px, py
+    for a, sa, b, sb, label, kind in view["edges"]:
+        ex, ey = anchor(sa)
+        nx, ny = anchor(sb)
+        dash = f"dashed=1;dashPattern={EDASH[kind]};" if EDASH[kind] else ""
+        pts = route(view, a, sa, b, sb)
+        way = "".join(f'<mxPoint x="{px:.0f}" y="{py:.0f}"/>' for px, py in pts[1:-1])
+        geo = f'<mxGeometry relative="1" as="geometry"><Array as="points">{way}</Array></mxGeometry>' if way else '<mxGeometry relative="1" as="geometry"/>'
+        cells.append(f'<mxCell id="{nid()}" value="{qa(label)}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor={ECOL[kind]};strokeWidth=1.5;fontColor={ECOL[kind]};fontSize=12;labelBackgroundColor=#ffffff;exitX={ex};exitY={ey};entryX={nx};entryY={ny};{dash}" edge="1" parent="1" source="{a}" target="{b}">{geo}</mxCell>')
+    return (f'<mxfile host="offscript-generator" type="device"><diagram id="v" name="{qa(view["title"])}">'
             f'<mxGraphModel dx="{W}" dy="{H}" grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="{W}" pageHeight="{H}" math="0" shadow="0">'
-            f'<root><mxCell id="0"/><mxCell id="1" parent="0"/>{body}</root></mxGraphModel></diagram></mxfile>')
+            f'<root><mxCell id="0"/><mxCell id="1" parent="0"/>{"".join(cells)}</root></mxGraphModel></diagram></mxfile>')
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    open(os.path.join(here, "architecture.svg"), "w").write(svg())
-    open(os.path.join(here, "architecture.drawio"), "w").write(drawio())
-    print("wrote docs/architecture.svg and docs/architecture.drawio")
+    docs = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for name, view in (("architecture", CONTAINER), ("workflow", WORKFLOW)):
+        open(os.path.join(docs, f"{name}.svg"), "w").write(svg(view))
+        open(os.path.join(docs, f"{name}.drawio"), "w").write(drawio(view))
+    print("wrote docs/architecture.{svg,drawio} and docs/workflow.{svg,drawio}")

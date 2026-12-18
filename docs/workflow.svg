@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="320" viewBox="0 0 1480 320" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="m-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker><marker id="m-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d9e"/></marker><marker id="m-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1b2a4a"/></marker><marker id="m-store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5563"/></marker><marker id="m-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d9e"/></marker></defs>
+<rect width="1480" height="320" fill="#ffffff"/>
+<text x="30" y="38" font-size="22" font-weight="700" fill="#1b2a4a">Offscript · workflow and human approval gates</text>
+<text x="30" y="60" font-size="13" fill="#4a5563">Each stage starts only from approved stages. Diamond = the founder approves the exact version, or sends it back with a note.</text>
+<rect x="30" y="100" width="148" height="90" rx="12" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<text x="104.0" y="137" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Your answers</text>
+<text x="104.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">Founder input</text>
+<path d="M206.0 125 L217 145.0 L206.0 165 L195 145.0 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<rect x="235" y="100" width="148" height="90" rx="4" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="309.0" y="137" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">My business</text>
+<text x="309.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">AI draft · cited claims</text>
+<path d="M411.0 125 L422 145.0 L411.0 165 L400 145.0 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<rect x="440" y="100" width="148" height="90" rx="4" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="514.0" y="137" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">My audience</text>
+<text x="514.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">AI draft · segments</text>
+<path d="M616.0 125 L627 145.0 L616.0 165 L605 145.0 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<rect x="645" y="100" width="148" height="90" rx="4" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="719.0" y="137" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Story Studio</text>
+<text x="719.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">AI + GraphRAG</text>
+<path d="M821.0 125 L832 145.0 L821.0 165 L810 145.0 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<rect x="850" y="100" width="148" height="90" rx="4" fill="#e6eefa" stroke="#2f5d9e" stroke-width="1.6"/>
+<text x="924.0" y="137" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Content ideas</text>
+<text x="924.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">AI + MMR · Creative Edit</text>
+<path d="M1026.0 125 L1037 145.0 L1026.0 165 L1015 145.0 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<rect x="1055" y="100" width="148" height="90" rx="4" fill="#ffffff" stroke="#4a5563" stroke-width="1.4"/>
+<text x="1129.0" y="137" font-size="15" font-weight="700" fill="#1f2733" text-anchor="middle">Production plan</text>
+<text x="1129.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">Optimiser + AI scripts</text>
+<path d="M1231.0 125 L1242 145.0 L1231.0 165 L1220 145.0 Z" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+<rect x="1260" y="100" width="148" height="90" rx="4" fill="#ffffff" stroke="#1b2a4a" stroke-width="2.2"/>
+<text x="1334.0" y="137" font-size="15" font-weight="700" fill="#1b2a4a" text-anchor="middle">Finalised plan</text>
+<text x="1334.0" y="157" font-size="12" fill="#4a5563" text-anchor="middle">Immutable snapshot</text>
+<path d="M178 145 L195 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M217 145 L235 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M383 145 L400 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M422 145 L440 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M588 145 L605 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M627 145 L645 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M793 145 L810 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M832 145 L850 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M998 145 L1015 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M1037 145 L1055 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M1203 145 L1220 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M1242 145 L1260 145" fill="none" stroke="#1b2a4a" stroke-width="1.6" marker-end="url(#m-human)"/>
+<path d="M1129 190 L1129 255 L309 255 L309 190" fill="none" stroke="#2f5d9e" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#m-loop)"/>
+<rect x="518" y="245" width="401" height="19" fill="#ffffff"/>
+<text x="719" y="259" font-size="12" text-anchor="middle" fill="#2f5d9e">A changed fact revokes only the approvals that depend on it</text>
+</svg>

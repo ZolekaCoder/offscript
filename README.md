@@ -65,32 +65,24 @@ node tests/e2e/phase234.e2e.mjs --fresh     # live browser QA, story → concept
 
 ## Architecture
 
-![Offscript system architecture](docs/architecture.svg)
+![Offscript container view](docs/architecture.svg)
 
-Editable source: [docs/architecture.drawio](docs/architecture.drawio) (open in diagrams.net / draw.io). High-resolution preview: [docs/architecture.png](docs/architecture.png). The diagram and SVG are generated from one layout by [docs/architecture/generate.py](docs/architecture/generate.py), and every box names code that exists in `src/`.
+![Offscript workflow and approval gates](docs/workflow.svg)
+
+Editable sources: [architecture.drawio](docs/architecture.drawio), [workflow.drawio](docs/workflow.drawio) (diagrams.net / draw.io). PNG previews: [architecture.png](docs/architecture.png), [workflow.png](docs/workflow.png). Generated from one layout by [docs/architecture/generate.py](docs/architecture/generate.py).
+
+| Part | What it does | Where |
+|---|---|---|
+| Workflow engine | One bounded AI call per stage; output validated against a Zod JSON schema, retried once with the error; every call logged with model, tokens, duration, failures | `src/core/ai/agent.ts`, `pipeline.ts` |
+| GraphRAG | Typed graph of evidence, claims, segments and objectives; BM25 seeds (4) then 2-hop expansion (decay 0.55, 8 facts per chapter); only retrieved facts reach the story prompt | `src/core/algo/graph.ts` |
+| MMR shortlist | Cosine similarity on `nomic-embed-text` vectors, λ 0.7; labelled TF-IDF fallback; diversity of the pick is measured | `src/core/algo/mmr.ts`, `vectors.ts` |
+| Optimiser | Exact search up to 16 ideas, else greedy; a shared filming session is counted once; `verifyPlan` re-checks the budget | `src/core/algo/optimiser.ts` |
+| Versions & approvals | Immutable revisions with a dependency snapshot; human-only approval of the exact current revision; a changed fact revokes only dependent approvals; finalising needs all six approved | `src/core/repo.ts` |
+| Model registry | Fail-closed list of verified free models; no paid fallback | `src/core/ai/registry.ts` |
+| Storage | SQLite via `node:sqlite`: workspaces, documents, revisions, approvals, reviews, evidence, relationships, agent_runs, final_plans | `src/core/db.ts` |
+| Validation | `offscript validate` checks 34 invariants (schemas, approvals, citations, budgets, snapshots) | `src/core/validate.ts` |
 
 
-```
- Browser (Next.js App Router pages)          CLI (src/cli/offscript.ts)
-        │ fetch JSON                                  │
-        ▼                                             │
- API routes (src/app/api/*) ─ thin adapters ─┐        │
-                                             ▼        ▼
-                         Shared core (src/core)
-                         ├─ schemas.ts     Zod for every document and model output
-                         ├─ repo.ts        revisions, approvals, evidence, item registry,
-                         │                 dependency snapshots, targeted invalidation, impact
-                         ├─ validate.ts    stored-invariant checks
-                         ├─ algo/graph.ts  typed knowledge graph, BM25, bounded multi-hop retrieval
-                         ├─ algo/mmr.ts    iterative maximal marginal relevance
-                         ├─ algo/optimiser.ts  shared-cost selection (exact ≤16, greedy), verifier
-                         ├─ ai/pipeline.ts story · concepts · plan · finalise (state machine guards)
-                         ├─ ai/agent.ts    bounded tool runner: validate, retry once, log, commit
-                         └─ db.ts          SQLite (node:sqlite), migrations, transactions
-                                             │
-                                             ▼
-                     Ollama (local, free) · qwen2.5:7b · nomic-embed-text
-```
 
 Data is stored locally in `data/offscript.db`, which is gitignored.
 
