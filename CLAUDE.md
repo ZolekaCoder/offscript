@@ -1,0 +1,8 @@
+# Offscript — project instructions (v2)
+Build one working AI workflow: transform company knowledge into a human-approved, production-ready content plan. Storytelling over content volume. Impeccable editorial UI; real computational mechanisms, not simulated functionality.
+
+Before each batch read docs/HACKATHON_REQUIREMENTS.md, DEVELOPMENT_ROADMAP.md and DECISION_LOG.md. Read only relevant additional docs: PRODUCT_VISION, FEATURE_SPECIFICATION, TECHNICAL_ARCHITECTURE, ENGINEERING_RESEARCH, DESIGN_SYSTEM, TESTING_STRATEGY. Use SUBMISSION_CHECKLIST.md throughout. Competition constraints override optional product ambitions.
+
+Inspect repository first; preserve working code. Implement only requested batch. Use exclusively verified free runtime models (including embeddings, rerankers and fallbacks); no paid fallback. If unavailable, report blocker and label offline fixtures explicitly. Log provider/model, calls, tokens or labelled estimates, duration and failures. Human approval of exact revision is required before finalising a plan or taking external action. Show evidence, assumptions and concise recommendation rationale. Never invent research, functionality, results or eligibility. Keep secrets server-side and out of logs/repository. Use synthetic demo data.
+
+Keep core shared by web and CLI. Validate outputs and preserve valid state on failure. Run relevant tests and browser QA where available; report actual results. Update decision log and submission checklist. Stop after requested batch. Reserve time for submission; defer optional features before cutting mandatory workflow. Do not claim compliance until eligibility, provider and deliverables are checked.

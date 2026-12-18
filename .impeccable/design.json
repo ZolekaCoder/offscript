@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T17:44:35.854939+00:00",
+  "title": "Design System: Offscript",
+  "extensions": {
+    "colorMeta": {
+      "rail": {
+        "role": "primary",
+        "displayName": "Studio Blue",
+        "canonical": "oklch(31.9% 0.113 269.6)",
+        "tonalRamp": [
+          "#030725",
+          "#16214a",
+          "#2f3e72",
+          "#495d9d",
+          "#697fc2",
+          "#8ea3df",
+          "#b5c8fd",
+          "#ddeeff"
+        ]
+      },
+      "rail-active": {
+        "role": "primary",
+        "displayName": "Studio Blue Lit"
+      },
+      "rail-deep": {
+        "role": "primary",
+        "displayName": "Studio Blue Deep"
+      },
+      "rail-ink": {
+        "role": "primary",
+        "displayName": "Rail Ink"
+      },
+      "rail-muted": {
+        "role": "primary",
+        "displayName": "Rail Muted"
+      },
+      "rail-line": {
+        "role": "primary",
+        "displayName": "Rail Line"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "oklch(95.5% 0.008 271.3)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#414246",
+          "#5f6166",
+          "#808287",
+          "#a3a5a9",
+          "#c8c9cd",
+          "#edeef2"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(20.1% 0.012 270.7)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#404248",
+          "#5f6168",
+          "#80828a",
+          "#a2a5ac",
+          "#c7c9cf",
+          "#edeef3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "oklch(88.0% 0.017 271.2)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#23252b",
+          "#3f424a",
+          "#5e616b",
+          "#7f828c",
+          "#a2a5ae",
+          "#c6c9d1",
+          "#eceef5"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong"
+      },
+      "hl-research": {
+        "role": "secondary",
+        "displayName": "Research Yellow",
+        "canonical": "oklch(91.3% 0.164 98.4)",
+        "tonalRamp": [
+          "#160800",
+          "#342200",
+          "#554000",
+          "#795f00",
+          "#9b8100",
+          "#bba530",
+          "#dcca70",
+          "#fef0a7"
+        ]
+      },
+      "hl-founder": {
+        "role": "secondary",
+        "displayName": "Founder Lavender",
+        "canonical": "oklch(91.0% 0.038 274.1)",
+        "tonalRamp": [
+          "#080a14",
+          "#212432",
+          "#3d4153",
+          "#5b6076",
+          "#7b8198",
+          "#9fa4b9",
+          "#c4c8db",
+          "#eaeefd"
+        ]
+      },
+      "hl-hypo": {
+        "role": "secondary",
+        "displayName": "Hypothesis Pink",
+        "canonical": "oklch(84.8% 0.098 350.2)",
+        "tonalRamp": [
+          "#1b010e",
+          "#3c1529",
+          "#612f48",
+          "#884a68",
+          "#ac6b8a",
+          "#cc91ac",
+          "#ecb8cf",
+          "#ffe0f4"
+        ]
+      },
+      "hypo-ink": {
+        "role": "secondary",
+        "displayName": "Hypothesis Ink",
+        "canonical": "oklch(47.1% 0.182 358.4)",
+        "tonalRamp": [
+          "#26000b",
+          "#4e0024",
+          "#790841",
+          "#a72660",
+          "#ce4d81",
+          "#ed7aa4",
+          "#ffa6c8",
+          "#ffd2ee"
+        ]
+      },
+      "go": {
+        "role": "tertiary",
+        "displayName": "Broadcast Green",
+        "canonical": "oklch(52.8% 0.137 149.9)",
+        "tonalRamp": [
+          "#001300",
+          "#003007",
+          "#00511e",
+          "#137437",
+          "#3f9757",
+          "#6fb97f",
+          "#9ddba9",
+          "#cbfed4"
+        ]
+      },
+      "go-deep": {
+        "role": "tertiary",
+        "displayName": "Broadcast Green Deep"
+      },
+      "go-ink": {
+        "role": "tertiary",
+        "displayName": "Go Ink"
+      },
+      "revoked": {
+        "role": "tertiary",
+        "displayName": "Revoked Red",
+        "canonical": "oklch(53.4% 0.193 24.6)",
+        "tonalRamp": [
+          "#2b0000",
+          "#540000",
+          "#810010",
+          "#b11e27",
+          "#d94948",
+          "#f87973",
+          "#ffa69e",
+          "#ffd2ca"
+        ]
+      },
+      "revoked-wash": {
+        "role": "tertiary",
+        "displayName": "Revoked Wash"
+      },
+      "warn-amber": {
+        "role": "tertiary",
+        "displayName": "Warn Amber"
+      },
+      "edit-bar": {
+        "role": "secondary",
+        "displayName": "Edit Bar",
+        "canonical": "oklch(70.0% 0.089 275.2)",
+        "tonalRamp": [
+          "#060820",
+          "#1d2242",
+          "#373e68",
+          "#545d91",
+          "#747eb5",
+          "#97a2d3",
+          "#bdc7f2",
+          "#e4edff"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title, once per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Empty-state headings."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Offscript wordmark in the rail only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default running text."
+      },
+      "claim": {
+        "displayName": "Claim",
+        "purpose": "Claim text in the log, 68ch measure."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons, rail nav, field labels, step tabs."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Status line, source cards, hints, legend, tables."
+      },
+      "label-caps": {
+        "displayName": "Label Caps",
+        "purpose": "Uppercase row labels, aside section headings, table headers."
+      },
+      "label-micro": {
+        "displayName": "Label Micro",
+        "purpose": "Status tags, basis words, source kinds."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "JetBrains Mono for source codes, revisions, ticks, token counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast",
+        "value": "0 6px 24px rgba(20,22,28,0.25)",
+        "purpose": "Only ambient shadow; transient toast."
+      },
+      {
+        "name": "cited-ring",
+        "value": "0 0 0 1px #1d2b6b",
+        "purpose": "Doubles the border of a cited source card."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px rgba(29,43,107,0.18)",
+        "purpose": "Focus halo on inputs, textareas, selects."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single easing for all transitions."
+      },
+      {
+        "name": "hover",
+        "value": "160ms",
+        "purpose": "Background, border and ring transitions."
+      },
+      {
+        "name": "press",
+        "value": "120ms",
+        "purpose": "Button 1px press nudge."
+      },
+      {
+        "name": "toast-rise",
+        "value": "220ms",
+        "purpose": "Toast rises 8px and fades in."
+      },
+      {
+        "name": "spin",
+        "value": "900ms linear infinite",
+        "purpose": "Busy loader icon."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.4s linear infinite",
+        "purpose": "Loading skeleton bars while drafting."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation and transition durations collapse under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "aside-stack",
+        "value": "1180px"
+      },
+      {
+        "name": "rail-top",
+        "value": "800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Studio Blue fill for Save and primary actions.",
+      "html": "<button class=\"ds-btn\">Save as r3</button>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:6px;border:1px solid #1d2b6b;background:#1d2b6b;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #1d2b6b;outline-offset:2px}.ds-btn:hover{background:#14205a}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White button for Regenerate, Edit, Cancel.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Edit</button>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:6px;border:1px solid #1d2b6b;background:#1d2b6b;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #1d2b6b;outline-offset:2px}.ds-btn-secondary{background:#fff;color:#14161c;border-color:#b9bfd0}.ds-btn-secondary:hover{border-color:#4b5266}"
+    },
+    {
+      "name": "Approve Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Broadcast Green action that always names the revision.",
+      "html": "<button class=\"ds-btn ds-btn-go\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Approve r2</button>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:6px;border:1px solid #1d2b6b;background:#1d2b6b;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #1d2b6b;outline-offset:2px}.ds-btn-go{background:#17803d;border-color:#17803d}.ds-btn-go:hover{background:#126632}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action such as resetting the workspace.",
+      "html": "<button class=\"ds-btn ds-btn-danger\">Reset workspace</button>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:6px;border:1px solid #1d2b6b;background:#1d2b6b;color:#fff;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #1d2b6b;outline-offset:2px}.ds-btn-danger{background:#fff;color:#c4262e;border-color:#c4262e}.ds-btn-danger:hover{background:#fff1f1}"
+    },
+    {
+      "name": "Status Tags",
+      "kind": "chip",
+      "refersTo": "tag-draft",
+      "description": "Revision state written in words; colour repeats it.",
+      "html": "<span class=\"ds-tag ds-draft\">Draft r2</span> <span class=\"ds-tag ds-revoked\">r1 approval revoked</span> <span class=\"ds-tag ds-approved\">Approved r2</span> <span class=\"ds-tag ds-empty\">Not started</span>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-tag{display:inline-flex;align-items:center;white-space:nowrap;font:700 11px/1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.02em;padding:4px 7px;border-radius:3px}.ds-draft{background:#ffe34d;color:#14161c}.ds-approved{background:#17803d;color:#fff}.ds-revoked{background:#c4262e;color:#fff}.ds-empty{border:1px solid #b9bfd0;color:#4b5266}"
+    },
+    {
+      "name": "Cleared Mark",
+      "kind": "custom",
+      "refersTo": "cleared-mark",
+      "description": "Signature clearance stamp naming revision, date and approver.",
+      "html": "<span class=\"ds-cleared\">CLEARED r2 · 18 Dec · Founder</span>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-cleared{display:inline-block;border:1.5px solid #17803d;color:#17803d;font:500 11px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;padding:3px 7px;border-radius:3px;white-space:nowrap}"
+    },
+    {
+      "name": "Claim Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Log row: label, highlighted claim, basis word and mono source codes.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-label\">Benefits</div><button class=\"ds-claim\" aria-pressed=\"false\"><span class=\"ds-text\"><mark class=\"ds-research\">Cadence helps students avoid last-minute stress with a week-by-week plan.</mark></span><span class=\"ds-src\"><span class=\"ds-basis\">Research</span><span class=\"ds-code\">RS-01 ONB1-PRODUCT</span></span></button></div>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #d3d7e3;background:#eef0f6;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#14161c}.ds-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#4b5266;padding-top:4px}.ds-claim{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;text-align:left;background:none;border:0;padding:2px 6px;border-radius:6px;cursor:pointer;font:inherit;color:inherit}.ds-claim:hover{background:rgba(29,43,107,.05)}.ds-claim:active,.ds-claim[aria-pressed=true]{background:rgba(29,43,107,.09)}.ds-claim:focus-visible{outline:2px solid #1d2b6b;outline-offset:2px}.ds-text{font-size:16px;line-height:1.6}.ds-text mark{color:#14161c;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ds-research{background:#ffe34d}.ds-src{display:grid;gap:2px;justify-items:end;padding-top:4px;color:#4b5266}.ds-basis{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.ds-code{font:500 12px 'JetBrains Mono',ui-monospace,monospace}"
+    },
+    {
+      "name": "Source Card",
+      "kind": "card",
+      "refersTo": "source-card",
+      "description": "White source log entry; doubled outline when cited by the selected claim.",
+      "html": "<div class=\"ds-src-card ds-cited\"><div class=\"ds-head\"><span class=\"ds-code\">RS-01</span><span class=\"ds-kind\">Research · synthetic</span></div><blockquote>“I miss things because three syllabi say three different things.”</blockquote><div class=\"ds-lbl\">Interview, student A, 9 Dec (synthetic)</div></div>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-src-card{background:#fff;border:1px solid #d3d7e3;border-radius:6px;padding:12px;font:400 13px/1.5 'Hanken Grotesk',system-ui,sans-serif;color:#14161c;max-width:310px}.ds-cited{border-color:#1d2b6b;box-shadow:0 0 0 1px #1d2b6b}.ds-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-weight:600}.ds-code{font:500 12px 'JetBrains Mono',ui-monospace,monospace}.ds-kind{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#4b5266}blockquote{margin:0}.ds-lbl{color:#4b5266;font-size:12px;margin-top:6px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field with Studio Blue focus.",
+      "html": "<label class=\"ds-field\"><span>Company name</span><input class=\"ds-input\" value=\"Cadence\"></label>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-field{display:grid;gap:6px;font:600 14px 'Hanken Grotesk',system-ui,sans-serif;color:#14161c;max-width:360px}.ds-input{width:100%;box-sizing:border-box;border:1px solid #b9bfd0;border-radius:6px;background:#fff;padding:10px 12px;font:400 16px/1.5 'Hanken Grotesk',system-ui,sans-serif;color:#14161c;caret-color:#1d2b6b;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1)}.ds-input:hover{border-color:#636a80}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#1d2b6b;box-shadow:0 0 0 3px rgba(29,43,107,.18)}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "rail-nav-item-active",
+      "description": "Studio Blue rail with workspace names and revision tags.",
+      "html": "<nav class=\"ds-rail\"><a href=\"#\">Onboarding <span class=\"ds-t ds-ok\">Approved r1</span></a><a href=\"#\" aria-current=\"page\">Brand DNA <span class=\"ds-t ds-dr\">Draft r2</span></a><span class=\"ds-off\">Story Studio <span class=\"ds-m\">Phase 2</span></span></nav>",
+      "css": ":host{--rail:#1d2b6b;--rail-active:#2d3d86;--rail-ink:#d5daef;--ground:#eef0f6;--panel:#fff;--ink:#14161c;--ink-2:#4b5266;--line:#d3d7e3;--line-strong:#b9bfd0;--hl-research:#ffe34d;--hl-founder:#d9e0fb;--hl-hypo:#ffb3d6;--go:#17803d;--revoked:#c4262e;--radius:6px;--ease:cubic-bezier(0.16,1,0.3,1);font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink)}.ds-rail{display:flex;flex-direction:column;gap:2px;width:204px;background:#1d2b6b;padding:16px;color:#d5daef;font:400 14px 'Hanken Grotesk',system-ui,sans-serif}.ds-rail a,.ds-off{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:6px;color:inherit;text-decoration:none;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-rail a:hover{background:rgba(255,255,255,.06)}.ds-rail a:active{background:#2d3d86}.ds-rail a:focus-visible{outline:2px solid #ffe34d;outline-offset:2px}.ds-rail a[aria-current=page]{background:#2d3d86;color:#fff;font-weight:600}.ds-off{color:#a3acd2}.ds-m{font:500 12px 'JetBrains Mono',ui-monospace,monospace}.ds-t{font-size:11px;font-weight:700;padding:4px 7px;border-radius:3px;line-height:1}.ds-ok{background:#17803d;color:#fff}.ds-dr{background:#ffe34d;color:#14161c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tape Log",
+    "overview": "Offscript's studio is a documentary producer's tape log. Every claim the AI drafts is a select laid out on a log sheet: a row label on the left, the highlighted line in the middle, its source code and basis on the right, like a timecode beside a transcript pull. Nothing goes to air uncleared, and clearance is stamped against one exact revision. The founder is the producer: they read the log, check the sources, mark what is unsupported, and sign off.\n\nThe world is cool and procedural. An ultramarine studio-blue rail holds the workspaces and their revision state; a pale blue-grey ground carries the log in near-black ink; white panels are reserved for source material. Colour is spent almost entirely on meaning: highlighter marks say where a claim comes from, broadcast green says cleared, red says revoked. It refuses the white-card SaaS settings page and the gradient AI dashboard: no hero cards, no glow, no decorative colour.",
+    "keyCharacteristics": [
+      "Log rows divided by hairlines, not cards.",
+      "Highlighter marks on claim text encode provenance (research, founder, hypothesis).",
+      "State is always written in words; colour repeats it, never replaces it.",
+      "One family (Hanken Grotesk) for everything; JetBrains Mono only for source codes, timecodes, axis ticks and token counts.",
+      "Flat surfaces; the only ambient shadow belongs to the transient toast."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Means State Rule",
+        "body": "Every saturated colour on the page answers \"where did this come from?\" or \"is this cleared?\". If a colour is doing neither, remove it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words First Rule",
+        "body": "A state is always written (\"Draft r2\", \"r1 approval revoked\", \"CLEARED r2 · 18 Dec · Founder\"); colour only repeats it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Is The Heading Rule",
+        "body": "Label Caps is the heading or the row label itself; it never sits as a tag line above another heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Desk Rule",
+        "body": "Panels, rows, cards and buttons sit flat on the desk; only something that floats over the work for a moment (the toast) may cast a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** write every state in words and name the revision it belongs to (\"Approve r3\", \"r1 approval revoked\").",
+      "**Do** use the three highlighters (#ffe34d, #d9e0fb, #ffb3d6) only to mark a claim's provenance, and keep the legend visible wherever they appear.",
+      "**Do** set source codes, revision numbers, axis ticks and token counts in JetBrains Mono 500; everything else in Hanken Grotesk.",
+      "**Do** separate log rows with 1px Line (#d3d7e3) hairlines rather than boxing them in cards.",
+      "**Do** keep one filled primary action per status line, top-right.",
+      "**Do** keep 6px radii for controls and panels and 3px for tags and marks."
+    ],
+    "donts": [
+      "**Don't** use Research Yellow, Hypothesis Pink or Broadcast Green as decoration, backgrounds or brand accents.",
+      "**Don't** rely on colour alone to show draft, approved, revoked or hypothesis.",
+      "**Don't** add drop shadows to panels, rows, cards or buttons; the toast is the only element that casts one.",
+      "**Don't** introduce decorative gradients, glows or a second sans family; the only gradient is the grey loading-skeleton shimmer (#e1e4ee to #eef0f6).",
+      "**Don't** place a Label Caps line above a page title or heading as a tag line."
+    ]
+  }
+}

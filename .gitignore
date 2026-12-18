@@ -1,0 +1,13 @@
+node_modules/
+.next/
+data/*.db*
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.impeccable/review/
+.impeccable/reference/ui/
+.impeccable/shots/
+.impeccable/hook.cache.json
+.impeccable/questions/
+.DS_Store

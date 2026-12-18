@@ -1,0 +1,35 @@
+// Drives The Creative Edit on the open project WITHOUT saving (keeps the example plan intact).
+import { chromium } from "playwright-core";
+const out = "/private/tmp/claude-501/s/976840947077/scratchpad/";
+const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const pg = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+const check = (name, ok) => { console.log(`${ok ? "PASS" : "FAIL"} ${name}`); if (!ok) process.exitCode = 1; };
+await pg.goto("http://localhost:3000/");
+await pg.getByRole("button", { name: "Explore an example project" }).first().click();
+await pg.waitForURL("**/business");
+await pg.goto("http://localhost:3000/ideas");
+await pg.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("offscript:creative-edit")).forEach((k) => localStorage.removeItem(k)));
+await pg.reload();
+await pg.getByRole("button", { name: "Open The Creative Edit" }).click();
+const count = async () => pg.locator(".cedit-count").innerText();
+const total = Number((await count()).match(/of (\d+)/)[1]);
+check(`progress starts at 0 of ${total}`, (await count()).startsWith("0 of"));
+check("card shows hook, format, platform, filming, production time", await pg.locator(".cedit-card .cedit-hook").isVisible() && await pg.locator(".cedit-card .fmt").isVisible() && await pg.locator(".cedit-card .plat").isVisible() && (await pg.locator(".cedit-card").innerText()).includes("min filming"));
+await pg.screenshot({ path: out + "cedit-card.png" });
+const first = await pg.locator(".cedit-title").innerText();
+await pg.getByRole("button", { name: /^Keep / }).click(); await pg.waitForTimeout(400);
+check("tick advances to next idea", (await pg.locator(".cedit-title").innerText()) !== first && (await count()).startsWith("1 of"));
+await pg.getByRole("button", { name: "Undo" }).click(); await pg.waitForTimeout(200);
+check("undo restores previous idea", (await pg.locator(".cedit-title").innerText()) === first && (await count()).startsWith("0 of"));
+await pg.getByRole("button", { name: /^Pass on / }).click(); await pg.waitForTimeout(400);
+check("cross records a pass", (await count()).includes("1 passed"));
+await pg.reload(); await pg.getByRole("button", { name: "Open The Creative Edit" }).click();
+check("decisions persist across reload", (await count()).startsWith("1 of"));
+for (let i = 1; i < total; i++) { await pg.getByRole("button", { name: i % 2 ? /^Keep / : /^Pass on / }).click(); await pg.waitForTimeout(300); }
+check("finish screen lists kept ideas", await pg.getByText(`All ${total} ideas reviewed`).isVisible());
+check("Save my picks enabled", await pg.getByRole("button", { name: "Save my picks" }).isEnabled());
+await pg.screenshot({ path: out + "cedit-done.png" });
+await pg.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("offscript:creative-edit")).forEach((k) => localStorage.removeItem(k)));
+check("no page errors", errs.length === 0);
+await b.close();

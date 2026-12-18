@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-18T21:02:37.127Z",
+        "reason": "Story-wall direction contract: index cards carry a coloured top edge per thread (chosen world signature, seed:16666481aa609314)"
+      }
+    ]
+  }
+}
