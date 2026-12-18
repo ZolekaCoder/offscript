@@ -65,6 +65,11 @@ node tests/e2e/phase234.e2e.mjs --fresh     # live browser QA, story → concept
 
 ## Architecture
 
+![Offscript system architecture](docs/architecture.svg)
+
+Editable source: [docs/architecture.drawio](docs/architecture.drawio) (open in diagrams.net / draw.io). High-resolution preview: [docs/architecture.png](docs/architecture.png). The diagram and SVG are generated from one layout by [docs/architecture/generate.py](docs/architecture/generate.py), and every box names code that exists in `src/`.
+
+
 ```
  Browser (Next.js App Router pages)          CLI (src/cli/offscript.ts)
         │ fetch JSON                                  │
